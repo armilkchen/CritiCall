@@ -71,7 +71,7 @@ export function saveAssessmentResult(result: Omit<AssessmentResult, 'id' | 'comp
     ...progress,
     assessments: [assessment, ...progress.assessments].slice(0, 20),
   })
-  trackFunnelEvent('diagnostic_complete')
+  trackFunnelEvent('diagnostic_complete', { drill: 'assessment' })
 
   return assessment
 }

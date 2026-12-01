@@ -75,7 +75,7 @@ export function TrainingExperience({ mode = 'training' }: { mode?: 'training' | 
 
   useEffect(() => {
     if (!mounted || examMode) return
-    trackFunnelEvent('drill_start', { drill, difficulty })
+    trackFunnelEvent('drill_start', { drill, difficulty, startMode: 'auto' })
   }, [difficulty, drill, examMode, mounted, round])
 
   function nextRound() {

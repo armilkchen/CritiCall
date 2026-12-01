@@ -195,7 +195,7 @@ export function PressureAssessment({ embedded = false }: { embedded?: boolean })
     )
   }
 
-  if (stage === 'intro') return <Intro embedded={embedded} onStart={() => { trackFunnelEvent('diagnostic_start'); setStage('entry') }} />
+  if (stage === 'intro') return <Intro embedded={embedded} onStart={() => { trackFunnelEvent('diagnostic_start', { drill: 'assessment' }); setStage('entry') }} />
 
   return (
     <Shell className={embedded ? '' : 'min-h-screen bg-[#f4f6f8] px-4 py-6 sm:px-6 lg:py-10'}>

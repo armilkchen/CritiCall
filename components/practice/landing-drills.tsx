@@ -312,7 +312,7 @@ export function MultitaskLandingDrill() {
             <div className="rounded-lg bg-slate-950 p-4 text-white"><p className="font-mono text-[.65rem] uppercase tracking-[.15em] text-slate-400">Pressure drop</p><p className="mt-1 font-mono text-3xl font-bold">{drop > 0 ? `-${drop}` : drop < 0 ? `+${Math.abs(drop)}` : '0'}</p></div>
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-600">The classification was {report.decisionCorrect ? 'correct' : `incorrect. The card answer was ${decision.answer}`}. Pressure drop is baseline accuracy minus the interrupted record. A larger drop means the interruption cost you characters, even if the classification was right.</p>
-          <div className="mt-4 flex justify-end"><button type="button" onClick={() => { trackFunnelEvent('next_round_start', { drill: 'pressure' }); restart() }} className="inline-flex h-10 items-center rounded-md bg-slate-950 px-4 text-sm font-semibold text-white">Run the pair again</button></div>
+          <div className="mt-4 flex justify-end"><button type="button" onClick={() => { trackFunnelEvent('next_round_start', { drill: 'pressure' }); trackFunnelEvent('drill_start', { drill: 'pressure', startMode: 'manual' }); restart() }} className="inline-flex h-10 items-center rounded-md bg-slate-950 px-4 text-sm font-semibold text-white">Run the pair again</button></div>
         </div>
       ) : null}
     </div>
